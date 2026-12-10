@@ -25,7 +25,7 @@ https://github.com/diegoeis/obsidianotion
    ====================================================== */
 
 * {
-  scrollbar-color: #D3D1CB rgba(0, 0, 0, 0);
+  scrollbar-color: var(--oo-scrollbar-thumb, #D3D1CB) rgba(0, 0, 0, 0);
 }
 
 .theme-light,
@@ -144,6 +144,20 @@ https://github.com/diegoeis/obsidianotion
   --scrollbar-thumb-bg: rgba(0, 0, 0, 0.13);
   --scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.22);
   --scrollbar-bg: transparent;
+
+  /* Component tokens — Notion's app-chrome tones that Obsidian has no
+     documented variable for. Each one is paired in §3, so a rule using
+     it works in both themes without repeating a hardcoded color. */
+  --oo-text-secondary: rgb(125, 122, 117);
+  --oo-nav-item-color: #5F5E59;
+  --oo-nav-item-background-hover: #EEEDEC;
+  --oo-nav-item-background-selected: #EEEDEC;
+  --oo-nav-icon-color: #8E8B86;
+  --oo-scrollbar-thumb: #D3D1CB;
+  --oo-settings-sidebar-background: #F9F8F7;
+  --oo-settings-items-background: #fbfbfb;
+  --oo-dropdown-border: rgba(28, 19, 1, 0.11);
+  --oo-dropdown-hover-background: #F4F3F3;
 }
 
 /* ======================================================
@@ -195,6 +209,20 @@ https://github.com/diegoeis/obsidianotion
   --scrollbar-thumb-bg: rgba(255, 255, 255, 0.13);
   --scrollbar-active-thumb-bg: rgba(255, 255, 255, 0.22);
   --scrollbar-bg: transparent;
+
+  /* Dark counterparts of the component tokens in §2. Where Obsidian
+     already has a variable for the same role, defer to it rather than
+     inventing a new hex, so the tokens follow any palette tweak. */
+  --oo-text-secondary: var(--text-muted);
+  --oo-nav-item-color: var(--text-muted);
+  --oo-nav-item-background-hover: var(--background-modifier-hover);
+  --oo-nav-item-background-selected: var(--background-modifier-active-hover);
+  --oo-nav-icon-color: var(--text-faint);
+  --oo-scrollbar-thumb: var(--scrollbar-thumb-bg);
+  --oo-settings-sidebar-background: var(--background-secondary);
+  --oo-settings-items-background: var(--background-primary);
+  --oo-dropdown-border: var(--background-modifier-border-hover);
+  --oo-dropdown-hover-background: var(--interactive-hover);
 }
 
 /* ======================================================
@@ -307,7 +335,7 @@ hr {
 
   --metadata-label-font-size: 14px;
   --metadata-label-font-weight: 400;
-  --metadata-label-text-color: rgb(125, 122, 117);
+  --metadata-label-text-color: var(--oo-text-secondary);
   --metadata-label-text-color-hover: var(--text-normal);
   --metadata-label-width: 8.5em;
 
@@ -402,7 +430,7 @@ hr {
    not the main editor scrollbar. */
 .nav-files-container::-webkit-scrollbar-thumb,
 .vertical-tab-header::-webkit-scrollbar-thumb {
-  background-color: #D3D1CB;
+  background-color: var(--oo-scrollbar-thumb);
 }
 
 .tree-item.nav-folder,
@@ -415,12 +443,12 @@ hr {
 
 .nav-folder-title,
 .nav-file-title {
-  --nav-item-color: #5F5E59;
+  --nav-item-color: var(--oo-nav-item-color);
   --nav-item-color-hover: var(--text-normal);
   --nav-item-color-selected: var(--text-normal);
-  --nav-item-background-hover: #EEEDEC;
+  --nav-item-background-hover: var(--oo-nav-item-background-hover);
   --nav-item-background-active: var(--background-modifier-active-hover);
-  --nav-item-background-selected: #EEEDEC;
+  --nav-item-background-selected: var(--oo-nav-item-background-selected);
   --nav-item-weight: var(--font-normal);
   --nav-item-weight-hover: var(--font-normal);
   --nav-item-weight-active: var(--font-normal);
@@ -463,7 +491,7 @@ hr {
   flex-shrink: 0;
   width: 15px;
   height: 15px;
-  background-color: #8E8B86;
+  background-color: var(--oo-nav-icon-color);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
   -webkit-mask-size: contain;
@@ -513,7 +541,7 @@ hr {
 
 .side-dock-actions .side-dock-ribbon-action,
 .workspace-ribbon .clickable-icon {
-  color: #8E8B86;
+  color: var(--oo-nav-icon-color);
 }
 
 /* ======================================================
@@ -1114,14 +1142,14 @@ li[data-task='b'] > p > input:checked {
 
 .setting-item-name {
   font-weight: 700;
-  color: rgb(44, 44, 43);
+  color: var(--text-normal);
   font-size: 14px;
   line-height: 20px;
   margin-bottom: 4px;
 }
 
 .setting-item-description {
-  color: rgb(125, 122, 117);
+  color: var(--oo-text-secondary);
   font-size: 13px;
 }
 
@@ -1131,16 +1159,17 @@ li[data-task='b'] > p > input:checked {
    the public CSS variables reference (Obsidian ships 400+ variables,
    not all of them cataloged) — feed the variable Obsidian's own core
    CSS already reads instead of hardcoding background-color here.
-   The group/item classes further below still have no variable to
-   defer to, so those stay genuinely custom. */
+   The value comes from --oo-settings-sidebar-background, which is
+   paired per theme in §2/§3 (light: the warm off-white; dark:
+   --background-secondary, the same tone as the main sidebar). */
 .vertical-tab-header {
-  --modal-sidebar-background: #F9F8F7;
+  --modal-sidebar-background: var(--oo-settings-sidebar-background);
 }
 
 /* Same idea for the settings content pane itself — another
-   undocumented-but-real variable. */
+   undocumented-but-real variable, fed from the paired token. */
 .modal.mod-settings {
-  --setting-items-background: #fbfbfb;
+  --setting-items-background: var(--oo-settings-items-background);
 }
 
 /* Sidebar nav — same hover/active/cursor treatment as the file
@@ -1148,15 +1177,15 @@ li[data-task='b'] > p > input:checked {
 .vertical-tab-nav-item {
   border-radius: var(--radius-s);
   cursor: pointer;
-  color: #5F5E59;
+  color: var(--oo-nav-item-color);
 }
 
 .vertical-tab-nav-item:hover {
-  background-color: #EEEDEC;
+  background-color: var(--oo-nav-item-background-hover);
 }
 
 .vertical-tab-nav-item.is-active {
-  background-color: #EEEDEC;
+  background-color: var(--oo-nav-item-background-selected);
   color: var(--text-normal);
   font-weight: var(--font-medium);
 }
@@ -1165,14 +1194,14 @@ li[data-task='b'] > p > input:checked {
    set stroke="currentColor", so painting `color` on the <svg> itself
    re-tints it independently of the item's own text color above. */
 .vertical-tab-nav-item svg {
-  color: #8E8B86;
+  color: var(--oo-nav-icon-color);
 }
 
 /* Group labels ("core plugins", "community plugins") — Notion sets
    these as small muted eyebrows, lowercase, clearly distinct from
    the clickable items below them. */
 .vertical-tab-header-group-title {
-  color: #A19E99;
+  color: var(--text-faint);
   font-size: var(--font-ui-smaller);
   font-weight: var(--font-semibold);
   text-transform: lowercase;
@@ -1180,7 +1209,10 @@ li[data-task='b'] > p > input:checked {
 }
 
 /* Dropdown/select controls — Obsidian ships these borderless by
-   default; Notion always gives them a visible outline + hover fill. */
+   default; Notion always gives them a visible outline + hover fill.
+   Both tones come from the paired tokens so the control keeps the
+   same hairline-and-fill treatment in dark mode instead of flashing
+   a light gray on hover. */
 /* Obsidian's real class is .dropdown (a <select class="dropdown">),
    and its own core CSS sets border: none on it with a selector at
    least as specific as a bare "select" — !important to guarantee
@@ -1188,13 +1220,12 @@ li[data-task='b'] > p > input:checked {
    earlier in this file. */
 select,
 .dropdown {
-  border: 1px solid rgba(28, 19, 1, 0.11) !important;
+  border: 1px solid var(--oo-dropdown-border) !important;
   border-radius: 6px !important;
   cursor: pointer !important;
 }
 
 select:hover,
 .dropdown:hover {
-  background-color: #F4F3F3 !important;
+  background-color: var(--oo-dropdown-hover-background) !important;
 }
-
