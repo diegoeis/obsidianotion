@@ -158,6 +158,14 @@ https://github.com/diegoeis/obsidianotion
   --oo-settings-items-background: #fbfbfb;
   --oo-dropdown-border: rgba(28, 19, 1, 0.11);
   --oo-dropdown-hover-background: #F4F3F3;
+
+  /* Tooltip chip. Obsidian inverts tooltips per theme by default — dark
+     chip in light mode, near-white in dark mode — which is what made the
+     file-hover bubble stay white here. Notion keeps one dark chip in both
+     themes, so pin the documented tooltip variables instead of inheriting
+     the inversion. */
+  --tooltip-background: rgba(0, 0, 0, 0.9);
+  --tooltip-color: #ffffff;
 }
 
 /* ======================================================
@@ -223,6 +231,11 @@ https://github.com/diegoeis/obsidianotion
   --oo-settings-items-background: var(--background-primary);
   --oo-dropdown-border: var(--background-modifier-border-hover);
   --oo-dropdown-hover-background: var(--interactive-hover);
+
+  /* Same dark chip as light mode, one step up from the sidebar so it still
+     reads as a floating surface. */
+  --tooltip-background: #2f2f2f;
+  --tooltip-color: var(--text-normal);
 }
 
 /* ======================================================
